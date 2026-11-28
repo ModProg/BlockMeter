@@ -29,7 +29,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.apache.commons.lang3.tuple.Pair;
-import org.lwjgl.glfw.GLFW;
 import win.baruna.blockmeter.gui.EditBoxGui;
 import win.baruna.blockmeter.gui.OptionsGui;
 import win.baruna.blockmeter.gui.SelectBoxGui;
@@ -93,7 +92,8 @@ public class BlockMeterClient implements ClientModInitializer, InputUtils {
     public void disable() {
         active = false;
         currentItem = null;
-        boxes.clear();
+        // Drop a box that is still being placed, but keep finished ones
+        boxes.removeIf(box -> !box.isFinished());
         if (confMgr.getConfig().deleteBoxesOnDisable) {
             clear();
         }
@@ -198,13 +198,13 @@ public class BlockMeterClient implements ClientModInitializer, InputUtils {
     @Override
     public void onInitializeClient() {
         var category = KeyMapping.Category.register(Identifier.parse("category.blockmeter.key"));
-        final KeyMapping keyBinding = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.blockmeter.assign", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_M, category));
-        final KeyMapping keyBindingMenu = new KeyMapping("key.blockmeter.menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, category);
+        final KeyMapping keyBinding = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.blockmeter.assign", InputConstants.Type.KEYBOARD, InputConstants.KEY_M, category));
+        final KeyMapping keyBindingMenu = new KeyMapping("key.blockmeter.menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_LALT, category);
         KeyMappingHelper.registerKeyMapping(keyBindingMenu);
 
-        final KeyMapping keyBindingMeasureWithItem = new KeyMapping("key.blockmeter.useItem", -1, category);
+        final KeyMapping keyBindingMeasureWithItem = new KeyMapping("key.blockmeter.useItem", InputConstants.UNKNOWN.getValue(), category);
         KeyMappingHelper.registerKeyMapping(keyBindingMeasureWithItem);
-        final KeyMapping keyBindingMeasure = new KeyMapping("key.blockmeter.measure", InputConstants.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_4, category);
+        final KeyMapping keyBindingMeasure = new KeyMapping("key.blockmeter.measure", InputConstants.Type.MOUSE, InputConstants.MOUSE_BUTTON_4, category);
         KeyMappingHelper.registerKeyMapping(keyBindingMeasure);
 
         LevelRenderEvents.BEFORE_GIZMOS.register(this::renderOverlay);
@@ -255,15 +255,13 @@ public class BlockMeterClient implements ClientModInitializer, InputUtils {
             if (this.active) {
                 var key = KeyMappingHelper.getBoundKeyOf(keyBindingMeasureWithItem);
                 var pressed = false;
-                if (key.getValue() == -1) {
-                    pressed = GLFW.glfwGetMouseButton(Minecraft.getInstance().getWindow().handle(), 1) == 1;
+                if (keyBindingMeasureWithItem.isUnbound()) {
+                    pressed = Minecraft.getInstance().mouseHandler.isRightPressed();
                 } else {
-                    switch (key.getType()) {
-                        case KEYSYM, SCANCODE ->
-                                pressed = GLFW.glfwGetKey(Minecraft.getInstance().getWindow().handle(), key.getValue()) == 1;
-                        case MOUSE ->
-                                pressed = GLFW.glfwGetMouseButton(Minecraft.getInstance().getWindow().handle(), key.getValue()) == 1;
-                    }
+                    pressed = switch (key.getType()) {
+                        case KEYBOARD -> isKey(key.getValue());
+                        case MOUSE -> isMouseButtonDown(key.getValue());
+                    };
                 }
                 if (pressed) {
                     if (!measureWithItemDown.get()) {

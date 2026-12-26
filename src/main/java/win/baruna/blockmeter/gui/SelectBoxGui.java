@@ -44,7 +44,7 @@ public class SelectBoxGui extends Screen {
 
         }
 
-        this.addRenderableWidget(new Button.Builder(Component.translatable("gui.cancel"),
+        this.addRenderableWidget(Button.builder(Component.translatable("gui.cancel"),
                 button -> Minecraft.getInstance().gui.setScreen(null))
                 .pos(this.width / 2 - BUTTONWIDTH / 2,
                         this.height / 2 - uiHeight / 2 + boxes.length * (BUTTONHEIGHT + PADDING) + PADDING)

@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
@@ -150,7 +150,7 @@ public class BlockMeterClient implements ClientModInitializer, InputUtils {
         return true;
     }
 
-    public void renderOverlay(LevelRenderContext context) {
+    public void renderOverlay(LevelSubmitContext context) {
         final Identifier currentDimension = getPlayer().level().dimension().identifier();
 
         final ModConfig cfg = AutoConfig.getConfigHolder(ModConfig.class).getConfig();
@@ -256,7 +256,7 @@ public class BlockMeterClient implements ClientModInitializer, InputUtils {
                 var key = KeyMappingHelper.getBoundKeyOf(keyBindingMeasureWithItem);
                 var pressed = false;
                 if (keyBindingMeasureWithItem.isUnbound()) {
-                    pressed = Minecraft.getInstance().mouseHandler.isRightPressed();
+                    pressed = isMouseButtonDown(3); // SDL_BUTTON_RIGHT
                 } else {
                     pressed = switch (key.getType()) {
                         case KEYBOARD -> isKey(key.getValue());

@@ -1,12 +1,15 @@
 package win.baruna.blockmeter.measurebox;
 
 import me.shedaniel.autoconfig.AutoConfig;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
+import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gizmos.GizmoStyle;
 import net.minecraft.gizmos.Gizmos;
 import net.minecraft.gizmos.TextGizmo;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.AABB;
@@ -29,8 +32,12 @@ public class ClientMeasureBox extends MeasureBox {
     protected ClientMeasureBox(final BlockPos blockStart, final BlockPos blockEnd, final Identifier dimension, final DyeColor color, final boolean finished, final int mode, final int orientation) {
         super(blockStart, blockEnd, dimension, color, finished, mode, orientation);
         miningRestriction = MiningRestriction.Off;
-        argb = color.getTextureDiffuseColor() | 0xFF000000;
+        argb = CommonColors.TEXTURE_TINT_COLORS.pick(color) | 0xFF000000;
         updateBoundingBox();
+    }
+
+    public int getColor() {
+        return ARGB.opaque(AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(color));
     }
 
     public ClientMeasureBox(MeasureBox measureBox) {
@@ -102,7 +109,7 @@ public class ClientMeasureBox extends MeasureBox {
      */
     public void setColor(final DyeColor color) {
         this.color = color;
-        this.argb = color.getTextureDiffuseColor() | 0xFF000000;
+        this.argb = CommonColors.TEXTURE_TINT_COLORS.pick(color) | 0xFF000000;
     }
 
     /**
@@ -130,11 +137,11 @@ public class ClientMeasureBox extends MeasureBox {
         finished = false;
     }
 
-    public void render(LevelRenderContext context, final Identifier currentDimension) {
+    public void render(LevelSubmitContext context, final Identifier currentDimension) {
         render(context, currentDimension, null);
     }
 
-    public void render(LevelRenderContext context, final Identifier currentDimension, final String boxCreatorName) {
+    public void render(LevelSubmitContext context, final Identifier currentDimension, final String boxCreatorName) {
         if (!(currentDimension.equals(this.dimension))) {
             return;
         }
@@ -164,7 +171,7 @@ public class ClientMeasureBox extends MeasureBox {
 
     }
 
-    private void drawLengths(LevelRenderContext context, final String boxCreatorName) {
+    private void drawLengths(LevelSubmitContext context, final String boxCreatorName) {
         final int lengthX = (int) this.box.getXsize();
         final int lengthY = (int) this.box.getYsize();
         final int lengthZ = (int) this.box.getZsize();

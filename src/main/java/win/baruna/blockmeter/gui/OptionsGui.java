@@ -9,11 +9,12 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.material.MapColor;
 import win.baruna.blockmeter.BlockMeterClient;
 import win.baruna.blockmeter.ModConfig;
 import win.baruna.blockmeter.measurebox.ClientMeasureBox;
@@ -36,8 +37,7 @@ public class OptionsGui extends Screen {
                 final int colorIndex = i * 4 + j;
                 this.addRenderableWidget(new ColorButton(this.width / 2 - 44 + j * 22,
                         this.height / 2 - 88 + i * 22, 20, 20, null,
-                        Color.ofOpaque(DyeColor.byId(colorIndex)
-                                .getMapColor().col), config.colorIndex == colorIndex, false,
+                        Color.ofOpaque(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.byId(colorIndex)).col), config.colorIndex == colorIndex, false,
                         button -> {
                             ClientMeasureBox.setColorIndex(colorIndex);
 
@@ -49,7 +49,7 @@ public class OptionsGui extends Screen {
             }
         }
 
-        this.addRenderableWidget(new Button.Builder(
+        this.addRenderableWidget(Button.builder(
                 Component.translatable("blockmeter.keepColor", Component.translatable(config.incrementColor ? "options.off" :
                         "options.on")), button -> {
             config.incrementColor = !config.incrementColor;
@@ -62,7 +62,7 @@ public class OptionsGui extends Screen {
                 .size(BUTTONWIDTH, 20)
                 .build());
 
-        this.addRenderableWidget(new Button.Builder(Component.translatable("blockmeter.diagonal",
+        this.addRenderableWidget(Button.builder(Component.translatable("blockmeter.diagonal",
                 Component.translatable(config.innerDiagonal ? "options.on" : "options.off")), button -> {
             System.err.println("IDK WHAT YOU ARE DOING");
             config.innerDiagonal = !config.innerDiagonal;
@@ -73,7 +73,7 @@ public class OptionsGui extends Screen {
                 .size(BUTTONWIDTH, 20)
                 .build());
 
-        this.addRenderableWidget(new Button.Builder(Component.translatable("blockmeter.showOthers",
+        this.addRenderableWidget(Button.builder(Component.translatable("blockmeter.showOthers",
                 Component.translatable(config.showOtherUsersBoxes ? "options.on" : "options.off")), button -> {
             System.err.println("IDK WHAT YOU ARE DOING");
             config.showOtherUsersBoxes = !config.showOtherUsersBoxes;
@@ -130,10 +130,10 @@ class ColorButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
+    protected void extractContents(GuiGraphicsExtractor context) {
         context.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
-                TEXTURES.get(this.active, this.isHoveredOrFocused()),
+                GuiPipeline.TEXTURED,
+                TEXTURES.get(this.active, this.isHighlighted()),
                 x, y, width, height, color.getColor()
         );
         if (text != null) {
@@ -143,12 +143,12 @@ class ColorButton extends Button {
             int text_width = textRenderer.width(text);
             if (dark || texture)
                 context.text(textRenderer, text.getVisualOrderText(), x + width / 2 - text_width / 2,
-                        y + height / 2 - 4, 0xFFFFFF, true);
+                        y + height / 2 - 4, 0xFFFFFFFF, true);
             else {
                 // shadow
-                context.text(textRenderer, text, x + width / 2 - text_width / 2 + 1, y + height / 2 - 3, 0xAAAAAA,
+                context.text(textRenderer, text, x + width / 2 - text_width / 2 + 1, y + height / 2 - 3, 0xFFAAAAAA,
                         false);
-                context.text(textRenderer, text, x + width / 2 - text_width / 2, y + height / 2 - 4, 0, false);
+                context.text(textRenderer, text, x + width / 2 - text_width / 2, y + height / 2 - 4, 0xFF000000, false);
             }
         }
     }

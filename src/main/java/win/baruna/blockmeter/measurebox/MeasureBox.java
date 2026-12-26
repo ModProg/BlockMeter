@@ -3,7 +3,6 @@ package win.baruna.blockmeter.measurebox;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.ARGB;
 import net.minecraft.world.item.DyeColor;
 
 public class MeasureBox {
@@ -26,10 +25,6 @@ public class MeasureBox {
 
     public Identifier getDimension() {
         return dimension;
-    }
-
-    public int getColor() {
-        return ARGB.opaque(color.getTextColor());
     }
 
     public boolean isFinished() {

@@ -5,7 +5,7 @@
   "blockmeter.toggle.off": "Blok ölçer kapatıldı!",
   "blockmeter.clearLast": "Son kutu silindi",
   "blockmeter.clearAll": "Tüm kutular silindi",
-  "blockmeter.showOthers": "Diğer kullanıcıların kutularını göster: %s",
+  "blockmeter.showOthers": "Diğerlerinin kutularını göster: %s",
   "blockmeter.moveCorner": "Kutunun köşesini taşı",
   "blockmeter.restrictMining": "Kazma sınırı: %s",
   "blockmeter.restrictMining.inside": "yalnızca İÇERİSİ",

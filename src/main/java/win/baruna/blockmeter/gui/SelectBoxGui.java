@@ -39,7 +39,6 @@ public class SelectBoxGui extends Screen {
                     this.height / 2 - uiHeight / 2 + i * (BUTTONHEIGHT + PADDING), BUTTONWIDTH, BUTTONHEIGHT, text,
                     Color.ofOpaque(box.getColor()), false, true, button -> {
                 BlockMeterClient.getInstance().editBox(box, block);
-                Minecraft.getInstance().gui.setScreen(null);
             }));
 
         }

@@ -163,7 +163,7 @@ public class BlockMeterClient implements ClientModInitializer, InputUtils {
                         if (!box.isFinished()) box.render(context, currentDimension);
                     });
                 }
-                if (!cfg.sendBoxes) this.boxes.forEach(box -> {
+                if (!cfg.sendBoxes || otherUsersBoxes == null || otherUsersBoxes.isEmpty()) this.boxes.forEach(box -> {
                     if (box.isFinished()) box.render(context, currentDimension, getPlayer().getDisplayName().tryCollapseToString());
                     else box.render(context, currentDimension);
                 });

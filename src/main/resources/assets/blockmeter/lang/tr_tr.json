@@ -1,0 +1,42 @@
+{
+  "blockmeter.keepColor": "Hep Geçerli Rengi Kullan: %s",
+  "blockmeter.diagonal": "İç Köşegen Çizgisi: %s",
+  "blockmeter.toggle.on": "%s artık blok ölçeriniz olarak kullanılıyor!",
+  "blockmeter.toggle.off": "Blok ölçer kapatıldı!",
+  "blockmeter.clearLast": "Son kutu silindi",
+  "blockmeter.clearAll": "Tüm kutular silindi",
+  "blockmeter.showOthers": "Diğerlerinin kutularını göster: %s",
+  "blockmeter.moveCorner": "Kutunun köşesini taşı",
+  "blockmeter.restrictMining": "Kazma sınırı: %s",
+  "blockmeter.restrictMining.inside": "yalnızca İÇERİSİ",
+  "blockmeter.restrictMining.outside": "yalnızca DIŞARISI",
+
+  "blockmeter.boxToString": "Başlangıç: (%d, %d, %d), Bitiş: (%d, %d, %d)",
+
+  "category.blockmeter.key": "Block Meter",
+
+  "key.blockmeter.assign": "Blok Ölçeri Açma/Kapama",
+  "key.blockmeter.menu": "Seçenekleri Gösterme",
+  "key.blockmeter.measure": "Eşyasız Ölçme",
+  "key.blockmeter.useItem": "Sağ Tık Dışında 'Eşya Kullanma' Tuşu",
+
+  "text.autoconfig.blockmeter.title": "Block Meter",
+
+  "text.autoconfig.blockmeter.option.minimalLabelSize": "En Küçük Kutu Etiketi Boyutu",
+  "text.autoconfig.blockmeter.option.minimalLabelSize.@Tooltip[0]": "Uzaktan kolay okunabilmesi için etiketler",
+  "text.autoconfig.blockmeter.option.minimalLabelSize.@Tooltip[1]": "10 bloktan sonra daha fazla küçülmez.",
+
+  "text.autoconfig.blockmeter.option.deleteBoxesOnDisable": "Kapatınca Kutuları Kaldır",
+  "text.autoconfig.blockmeter.option.deleteBoxesOnDisable.@Tooltip[0]": "Blok ölçeri kapatma tuşuna basıldığında",
+  "text.autoconfig.blockmeter.option.deleteBoxesOnDisable.@Tooltip[1]": "ölçüm kutularını kaldırır.",
+
+  "text.autoconfig.blockmeter.option.sendBoxes": "Destekleyen sunucularda kutuları diğer kullanıcılara gönder",
+  "text.autoconfig.blockmeter.option.sendBoxes.@Tooltip[0]": "Kutular oyun içi seçeneklerden gizlenebilir",
+  "text.autoconfig.blockmeter.option.sendBoxes.@Tooltip[1]": "Sunucuda Block Meter’ın eklenti (Bukkit)",
+  "text.autoconfig.blockmeter.option.sendBoxes.@Tooltip[2]": "veya mod (Fabric) olarak kurulu olması gerekir.",
+
+  "text.autoconfig.blockmeter.option.showBoxesWhenDisabled": "Blok ölçer kapalıyken kutuları göster",
+  "text.autoconfig.blockmeter.option.backgroundForLabels": "Renkli Etiket Arka Planı",
+
+  "text.autoconfig.blockmeter.option.reach": "Oyuncunun blok seçme menzili"
+}
